@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ชำระเงินผ่อน</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .pay-box {
+      max-width: 520px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .pay-box h3 {
+      color: #f04d2d;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .pay-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    .pay-row b { color: #333; }
+
+    .divider {
+      height: 1px;
+      background: #eee;
+      margin: 18px 0;
+    }
+
+    .pay-box input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1.5px solid #ddd;
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    .pay-box input:focus {
+      border-color: #f04d2d;
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(240,77,45,0.12);
+    }
+
+    .pay-box button {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+      font-size: 16px;
+      font-weight: bold;
+      background: linear-gradient(135deg, #f04d2d, #ff7a4d);
+      color: #fff;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .pay-box button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 25px rgba(240,77,45,0.4);
+    }
+
+    .note {
+      margin-top: 15px;
+      font-size: 13px;
+      color: #777;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- แถบเมนูด้านบน -->
+<header class="navbar">
+  <a href="index.html" class="logo">ThefastMoney</a>
+</header>
+
+<!-- 🔒 กล่องชำระเงิน (หน้าตาเดิม) -->
+<!-- กล่องช่องทางการชำระเงิน (แสดงเฉย ๆ ไม่มีปุ่มแล้ว) -->
+<div class="pay-box" style="text-align:center; margin-bottom:20px;">
+  <h3>ช่องทางการชำระเงิน</h3>
+
+  <img src="Im/448878011_348907591571565_4041907800998509751_n.jpg"
+       alt="สแกนจ่าย"
+       class="bank-qr">
+
+  <div class="bank-details">
+    <p><strong>ธนาคาร:</strong> SCB ไทยพาณิชย์</p>
+    <p><strong>เลขบัญชี:</strong> 8132984364</p>
+    <p><strong>ชื่อบัญชี:</strong> บจก. เดอะฟาสต์มันนี่</p>
+  </div>
+</div>
+
+<!-- ✅ ตรงนี้เท่านั้น ที่ pay.js จะสร้างสัญญา + ปุ่มส่งสลิป -->
+<div id="installment-list"></div>
+
+
+<!-- ❗ มีแค่ ID นี้อันเดียว -->
+<div id="installment-list"></div>
+
+<script src="pay.js"></script>
+</body>
+</html>

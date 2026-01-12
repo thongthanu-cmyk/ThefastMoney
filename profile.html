@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>โปรไฟล์</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">ThefastMoney</a>
+    <button class="login-btn" onclick="logout()">ออกจากระบบ</button>
+</header>
+
+<div class="profile-container">
+
+    <div class="profile-header">
+        <div class="profile-avatar" id="avatar">U</div>
+        <div>
+            <h2 id="username">ชื่อผู้ใช้</h2>
+            <p>สถานะ: กำลังใช้งาน</p>
+        </div>
+    </div>
+
+    <h3 class="profile-title">
+        ข้อมูลส่วนตัว
+        <button onclick="enableEdit()">✏️</button>
+    </h3>
+
+    <div class="profile-row">
+        <label>ชื่อจริง</label>
+        <input id="firstName" disabled>
+    </div>
+
+    <div class="profile-row">
+        <label>นามสกุล</label>
+        <input id="lastName" disabled>
+    </div>
+    <div class="profile-row">
+    <label>อีเมล</label>
+    <input id="profileEmail" disabled>
+</div>
+
+<div class="profile-row">
+    <label>เบอร์โทรศัพท์</label>
+    <input id="profilePhone" disabled>
+</div>
+
+<div class="profile-row">
+    <label>ที่อยู่</label>
+    <input id="profileAddress" disabled>
+</div>
+<script>
+const user = JSON.parse(localStorage.getItem("currentUser"));
+if (!user) location.href = "index.html";
+
+username.innerText = user.username;
+avatar.innerText = user.username[0].toUpperCase();
+
+firstName.value = user.firstName || "";
+lastName.value  = user.lastName  || "";
+
+// ⭐ ข้อมูลจากตอนสมัคร
+profileEmail.value   = user.email   || "";
+profilePhone.value   = user.phone   || "";
+profileAddress.value = user.address || "";
+</script>
+
+    <button id="saveBtn" class="logout-btn disabled" disabled onclick="saveProfile()">
+        บันทึกข้อมูล
+    </button>
+
+</div>
+
+<script src="JavaScript.js"></script>
+<script>
+const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+if (!currentUser) location.href = "index.html";
+
+document.getElementById("username").innerText = currentUser.username;
+document.getElementById("avatar").innerText =
+    currentUser.username[0].toUpperCase();
+
+document.getElementById("firstName").value =
+    currentUser.firstName || "";
+document.getElementById("lastName").value =
+    currentUser.lastName || "";
+document.getElementById("profileEmail").value =
+    currentUser.email || "";
+document.getElementById("profilePhone").value =
+    currentUser.phone || "";
+document.getElementById("profileAddress").value =
+    currentUser.address || "";
+</script>
+
+
+
+</body>
+</html>

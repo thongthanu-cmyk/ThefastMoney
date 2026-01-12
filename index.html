@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThefastMoney</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeLogin()">&times;</span>
+            <h2 id="modal-title">เข้าสู่ระบบ</h2>
+
+            <input type="text" id="username" placeholder="ชื่อผู้ใช้">
+            <input type="password" id="password" placeholder="รหัสผ่าน">
+
+            <div id="register-fields" style="display:none">
+                <input type="email" id="email" placeholder="อีเมล">
+                <input type="tel" id="phone" placeholder="เบอร์โทรศัพท์">
+                <input type="text" id="idcard" placeholder="เลขบัตรประชาชน">
+                <textarea id="address" placeholder="ที่อยู่"></textarea>
+
+                <div class="agree-row">
+                    <input type="checkbox" id="agree">
+                    <span>
+                        ฉันยอมรับ
+                        <button class="link-btn" onclick="openPolicy()">อ่านข้อตกลง</button>
+                    </span>
+                </div>
+            </div>
+
+            <button id="auth-btn" class="submit-btn" onclick="auth()">เข้าสู่ระบบ</button>
+
+            <p class="toggle-link">
+                ยังไม่มีบัญชี?
+                <span onclick="switchToRegister()">สมัครสมาชิก</span>
+            </p>
+        </div>
+    </div>
+
+    <div id="policy-modal" class="modal">
+        <div class="modal-content policy-modal">
+            <span class="close-btn" onclick="closePolicy()">&times;</span>
+            <h3 class="policy-title">ข้อตกลงและเงื่อนไข</h3>
+            <div class="policy-content">
+                <p>1. ผู้ใช้ต้องให้ข้อมูลที่เป็นความจริง</p>
+                <p>2. ห้ามใช้เว็บไซต์ในทางที่ผิดกฎหมาย</p>
+                <p>3. บริษัทขอสงวนสิทธิ์ในการแก้ไขข้อตกลง</p>
+                <p>4. ข้อมูลส่วนบุคคลจะถูกเก็บรักษาเป็นความลับ</p>
+            </div>
+            <button class="submit-btn policy-btn" onclick="acceptPolicy()">
+                ยอมรับข้อตกลง
+            </button>
+        </div>
+    </div>
+
+    <header class="navbar">
+        <a class="logo" href="index.html">ThefastMoney</a>
+        <div class="nav-right">
+            <div class="search-wrapper">
+                <input type="text" id="search-input" placeholder="ค้นหาชื่อสินค้า..." onkeyup="searchProduct()">
+                <div class="cart-icon" onclick="openCart()">🛒<span id="cart-count">0</span></div>
+            </div>
+            <div class="user-menu">
+                <button class="login-btn" onclick="openLogin()">เข้าสู่ระบบ</button>
+                <div class="dropdown" id="userDropdown">
+                    <a href="profile.html">โปรไฟล์</a>
+                    <a href="pay.html">💳 ชำระเงิน</a>
+                    <div class="logout" onclick="logout()">ออกจากระบบ</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="product-grid">
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="Im/4dae0fe1-67cc-4055-a5fb-0c8c28dd1477.jpeg" 
+                         alt="สินเชื่อ"
+                         onclick="openProduct(
+                            'สำหรับคนมีโฉนดบ้าน หรือรถ แต่ไม่อยากเก็บไว้ดูเล่น',
+                            10000000,
+                            'Im/4dae0fe1-67cc-4055-a5fb-0c8c28dd1477.jpeg',
+                            `✔ เงื่อนไข: กู้ปุ๊บ รับสิทธิ์ ย้ายบ้านทันที\n✔ รับสิทธิ์ ถ่ายภาพที่ระลึก คู่กับรถสปอร์ตสีแดง\n✔ ไม่ต้องค้ำประกัน\n✔ รับเงินทันที\n✔ ผ่อนชำระสบาย`
+                         )">
+                    <div class="promo-tag sale">มาแรง</div>
+                </div>
+
+                <div class="product-info">
+                    <p class="product-title">10 ล้าน พลิกชีวิต (จากคนเป็นเทวดา)</p>
+                    <div class="price-row">
+                        <span class="price">10ล้าน บาท</span>
+                    </div>
+
+                    <div class="product-actions">
+                       <button onclick="addToCart('10 ล้าน พลิกชีวิต', 10000000)">
+                            🛒 ใส่ตะกร้า
+                        </button>
+                        <button class="btn-buy" onclick="quickBuy('10 ล้าน พลิกชีวิต', 10000000)">
+                            ⚡ ซื้อทันที
+                        </button>
+                    </div>
+                </div>
+            </div>
+              <div class="product-card">
+                <div class="product-img">
+                    <img src="Im/ChatGPT Image 6 ม.ค. 2569 19_45_19.png" 
+                         alt="สินเชื่อ"
+                         onclick="openProduct(
+                            'สินเชื่อ 199 จ่ายคืน 399',
+                            299,
+                            'Im/ChatGPT Image 6 ม.ค. 2569 19_45_19.png',
+                            `รับสิทธิ์เป็น จำเลยร่วม ทันทีเมื่อเว็บโดนปิด! พร้อมรับคูปองส่วนลดค่าทนาย 5% (ใช้ได้เฉพาะสำนักงานทนายความที่ร่วมรายการ) \n รวยกระจุกติดคุกกระจาย`
+                         )">
+                    <div class="promo-tag sale">ลดราคา</div>
+                </div>
+
+                <div class="product-info">
+                    <p class="product-title">สินเชื่อ 199 จ่ายคืน 399</p>
+                    <div class="price-row">
+                        <span class="price">299 บาท</span>
+                    </div>
+
+                    <div class="product-actions">
+                       <button onclick="addToCart('สินเชื่อ 199 จ่ายคืน 399', 299)">
+                            🛒 ใส่ตะกร้า
+                        </button>
+                        <button class="btn-buy" onclick="quickBuy('สินเชื่อ 199 จ่ายคืน 399', 299 )">
+                            ⚡ ซื้อทันที
+                        </button>
+                    </div>
+                </div>
+            </div>
+              <div class="product-card">
+                <div class="product-img">
+                    <img src="Im/ChatGPT Image 6 ม.ค. 2569 20_00_11.png" 
+                         alt="สินเชื่อ"
+                         onclick="openProduct(
+                            'สินเชื่อโฉนดหรือรถแลกเงิน',
+                            10000000,
+                            'Im/ChatGPT Image 6 ม.ค. 2569 20_00_11.png',
+                            `ทางเว็บจะโอนเงินให้ทันที 10 ล้านกีบ (ประมาณ 15,000 บาท) แต่ตอนคืนต้องคืนเป็น 10 ล้านบาท นะคะ! ถือเป็นค่าธรรมเนียม ความเข้าใจผิดของลูกค้าเอง \n กู้เร็วเหมือนจรวด หนี้ท่วมเหมือนมหาสมุทร`
+                         )">
+                    <div class="promo-tag sale">ร้อนแรง</div>
+                </div>
+
+                <div class="product-info">
+                    <p class="product-title">สินเชื่อโฉนดหรือรถแลกเงิน</p>
+                    <div class="price-row">
+                        <span class="price">10ล้าน บาท</span>
+                    </div>
+
+                    <div class="product-actions">
+                       <button onclick="addToCart('สินเชื่อโฉนดหรือรถแลกเงิน', 10000000)">
+                            🛒 ใส่ตะกร้า
+                        </button>
+                        <button class="btn-buy" onclick="quickBuy('สินเชื่อโฉนดหรือรถแลกเงิน', 10000000)">
+                            ⚡ ซื้อทันที
+                        </button>
+                    </div>
+                </div>
+            </div>
+              <div class="product-card">
+                <div class="product-img">
+                    <img src="Im/f44a4592-6a9e-4efd-92cc-2c9b401c4f12.jpg" 
+                         alt="สินเชื่อ"
+                         onclick="openProduct(
+                            'รับสิทธิ์เป็น จำเลยร่วม ทันทีเมื่อเว็บโดนปิด!',
+                            0,
+                            'Im/f44a4592-6a9e-4efd-92cc-2c9b401c4f12.jpg',
+                            `✔ เงื่อนไข: เพียงกดแชร์หน้าเว็บนี้ลงโซเชียล พร้อมแท็กเพื่อนอีก 5 คนที่กำลังเดือดร้อนเรื่องเงิน\n✔ รับสิทธิ์เป็น จำเลยร่วม ทันทีเมื่อเว็บโดนปิด! พร้อมรับคูปองส่วนลดค่าทนาย 5% (ใช้ได้เฉพาะสำนักงานทนายความที่ร่วมรายการ)\n✔ รวยกระจุก ติดคุกกระจาย\n✔ ฟรีหมายศาล`
+                         )">
+                    <div class="promo-tag sale">Free</div>
+                </div>
+
+                <div class="product-info">
+                    <p class="product-title">แชร์ปั๊บ... รับหมายศาล</p>
+                    <div class="price-row">
+                        <span class="price">Free</span>
+                    </div>
+
+                    <div class="product-actions">
+                       <button onclick="addToCart('แชร์ปั๊บ... รับหมายศาล', 0)">
+                            🛒 ใส่ตะกร้า
+                        </button>
+                        <button class="btn-buy" onclick="quickBuy('รับสิทธิ์เป็น จำเลยร่วม ทันทีเมื่อเว็บโดนปิด! พร้อมรับคูปองส่วนลดค่าทนาย 5% (ใช้ได้เฉพาะสำนักงานทนายความที่ร่วมรายการ)', 0)">
+                            ⚡ ซื้อทันที
+                        </button>
+                    </div>
+                </div>
+            </div>
+             <div class="product-card">
+                <div class="product-img">
+                    <img src="Im/66196fdb-dd32-4f6c-8328-4964765ef41c.jpeg" 
+                         alt="สินเชื่อ"
+                         onclick="openProduct(
+                            'รับทันที! เบอร์โทรศัพท์ใหม่พร้อมซิมการ์ด เพราะเบอร์เดิมน่าจะมีเจ้าหนี้โทรตามจนสายไหม้ และแถมฟรี แว่นดำและหนวดปลอม เอาไว้พรางตัวเวลาเดินตลาด',
+                            1500,
+                            'Im/66196fdb-dd32-4f6c-8328-4964765ef41c.jpeg',
+                            `✔ เงื่อนไข: กดใส่ตะกร้าครบ 10 ครั้งใน 1 นาที\n✔ กู้หลักร้อย หนี้หลักล้าน ประสบการณ์ที่หาไม่ได้จากธนาคารทั่วไป\n✔ ไม่ต้องค้ำประกัน\n✔ รับเงินทันที\n✔ ผ่อนชำระสบาย`
+                         )">
+                    <div class="promo-tag sale">มาแรง</div>
+                </div>
+
+                <div class="product-info">
+                    <p class="product-title">บุฟเฟต์กดสูตรอมตะ</p>
+                    <div class="price-row">
+                        <span class="price">1500 บาท</span>
+                    </div>
+
+                    <div class="product-actions">
+                       <button onclick="addToCart('บุฟเฟต์กดสูตรอมตะ', 1500)">
+                            🛒 ใส่ตะกร้า
+                        </button>
+                        <button class="btn-buy" onclick="quickBuy('บุฟเฟต์กดสูตรอมตะ', 1500)">
+                            ⚡ ซื้อทันที
+                        </button>
+                    </div>
+                </div>
+            </div>
+             <div class="product-card">
+                <div class="product-img">
+                    <img src="Im/bb49209f-3c5e-4f5c-add2-dde949473d94.jpeg" 
+                         alt="สินเชื่อ"
+                         onclick="openProduct(
+                            'สิรับสิทธิ์ จองศาลาฟรี ทั่วประเทศ! เพราะดูจากดอกเบี้ยแล้ว ที่ดินที่ค้ำไว้น่าจะปลิวหายไปไวกว่าไอศกรีมละลาย เผื่อเอาไว้ไปนั่งทำใจสงบๆ หลังเสียที่ดินค่ะ',
+                            1000000,
+                            'Im/bb49209f-3c5e-4f5c-add2-dde949473d94.jpeg',
+                            `✔ เงินถึงไว หัวใจวายก่อนได้ใช้\n✔ รับสิทธิ์ จองศาลาฟรี ทั่วประเทศ!\n✔ ไม่ต้องค้ำประกัน\n✔ รับเงินทันที\n✔ ผ่อนชำระสบาย`
+                         )">
+                    <div class="promo-tag sale">บ้านใหม่ใกล้ฉัน</div>
+                </div>
+
+                <div class="product-info">
+                    <p class="product-title">โปรย้ายฝั่ง (จากบ้านไปวัด)</p>
+                    <div class="price-row">
+                        <span class="price">10 ล้าน บาท</span>
+                    </div>
+
+                    <div class="product-actions">
+                       <button onclick="addToCart('โปรย้ายฝั่ง (จากบ้านไปวัด)', 1000000)">
+                            🛒 ใส่ตะกร้า
+                        </button>
+                        <button class="btn-buy" onclick="quickBuy('โปรย้ายฝั่ง (จากบ้านไปวัด)', 1000000)">
+                            ⚡ ซื้อทันที
+                        </button>
+                    </div>
+                </div>
+            </div>
+             <div class="product-card">
+                <div class="product-img">
+                    <img src="Im/0db2ada8-2751-4ea5-aa81-6de5a1a3993f.jpeg" 
+                         alt="สินเชื่อ"
+                         onclick="openProduct(
+                            'ทางเว็บจะโอนเงินให้ทันที 10 ล้านกีบ แต่ตอนคืนต้องคืนเป็น 10 ล้านบาท นะคะ! ถือเป็นค่าธรรมเนียม ความเข้าใจผิด ของลูกค้าเอง',
+                            15000,
+                            'Im/0db2ada8-2751-4ea5-aa81-6de5a1a3993f.jpeg',
+                            `✔ โอนเงินให้ทันที 10 ล้านกีบ\n✔ กู้เร็วเหมือนจรวด หนี้ท่วมเหมือนมหาสมุทร\n✔ ไม่ต้องค้ำประกัน\n✔ รับเงินทันที\n✔ ผ่อนชำระสบาย`
+                         )">
+                    <div class="promo-tag sale">ลดราคา</div>
+                </div>
+
+                <div class="product-info">
+                    <p class="product-title">เงินด่วน... ชวนไปดาวอังคาร</p>
+                    <div class="price-row">
+                        <span class="price">15000 บาท</span>
+                    </div>
+
+                    <div class="product-actions">
+                       <button onclick="addToCart('เงินด่วน... ชวนไปดาวอังคาร',15000)">
+                            🛒 ใส่ตะกร้า
+                        </button>
+                        <button class="btn-buy" onclick="quickBuy('เงินด่วน... ชวนไปดาวอังคาร', 15000)">
+                            ⚡ ซื้อทันที
+                        </button>
+                    </div>
+                </div>
+            </div>
+             <div class="product-card">
+                <div class="product-img">
+                    <img src="Im/85ca7e73-8632-44f4-bcd3-7b9c80431f62.jpeg" 
+                         alt="สินเชื่อ"
+                         onclick="openProduct(
+                            'คืนช้าเพียง 1 นาที รับฟรี! บริการปลุกตอนตี 3 จากแก๊งคอลเซ็นเตอร์โทรมาเช็กว่า ตื่นมาหาเงินคืนหรือยังจ๊ะ?',
+                            299,
+                            'Im/85ca7e73-8632-44f4-bcd3-7b9c80431f62.jpeg',
+                            `✔ แถมฟรี! สติกเกอร์แปะหน้าบ้าน เขียนว่า บ้านนี้รวย\n✔ บริการปลุกตอนตี 3\n✔ ไม่ต้องค้ำประกัน\n✔ รับเงินทันที\n✔ ผ่อนชำระสบาย`
+                         )">
+                    <div class="promo-tag sale">ถ่วงน้ำฟรี</div>
+                </div>
+
+                <div class="product-info">
+                    <p class="product-title">กู้สิครับ... รออะไร (กู้ 599 คืน 1999 )</p>
+                    <div class="price-row">
+                        <span class="price">599 บาท</span>
+                    </div>
+
+                    <div class="product-actions">
+                       <button onclick="addToCart('กู้สิครับ... รออะไร', 599)">
+                            🛒 ใส่ตะกร้า
+                        </button>
+                        <button class="btn-buy" onclick="quickBuy('กู้สิครับ... รออะไร', 599)">
+                            ⚡ ซื้อทันที
+                        </button>
+                    </div>
+                </div>
+            </div>
+            </div>
+    </main>
+
+    <div id="product-modal" class="modal">
+        <div class="modal-content" style="max-width:520px">
+            <span class="close-btn" onclick="closeProduct()">&times;</span>
+            <div class="modal-body">
+                <img id="pd-img" style="width:100%; border-radius:14px; margin-bottom:15px">
+                <h3 id="pd-name"></h3>
+                <div class="price-row"><span class="price" id="pd-price"></span></div>
+                <p id="pd-desc" style="margin-top:15px; white-space: pre-line; line-height: 1.6;"></p>
+            </div>
+            <div class="modal-footer-actions" style="margin-top: 20px;">
+                <button class="btn-cart" onclick="addDetailToCart()">🛒 ใส่ตะกร้า</button>
+                <button class="btn-buy" onclick="quickBuyFromPopup()">⚡ ซื้อทันที</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="ad-popup" class="modal ad-modal">
+        <div class="modal-content ad-content">
+            <span class="close-btn" onclick="closeAd()">&times;</span>
+            <img src="Im/ThefastMony (2).png" class="ad-img" alt="โฆษณา">
+        </div>
+    </div>
+
+    <script src="JavaScript.js"></script>
+</body>
+</html>

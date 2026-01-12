@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Console - ThefastMoney</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* สไตล์เฉพาะหน้า Admin */
+        body { background-color: #f4f4f4; }
+        .admin-container { max-width: 1200px; margin: 20px auto; padding: 20px; }
+        .section-box {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .grid-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .admin-card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            background: #fff;
+        }
+        .delete-btn {
+            background-color: #dc3545;
+            color: white;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .backup-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .file-input { display: none; }
+        .btn-action {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn-export { background-color: #28a745; color: white; }
+        .btn-import { background-color: #007bff; color: white; }
+    </style>
+</head>
+<body>
+
+<header class="navbar" style="background: #333;">
+    <a class="logo" href="index.html">ThefastMoney (Admin)</a>
+    <div class="nav-right">
+        <button class="login-btn" onclick="location.href='index.html'">กลับหน้าหลัก</button>
+    </div>
+</header>
+
+<main class="admin-container" id="admin-tools">
+    
+    <div class="section-box">
+        <div class="section-header">
+            <h3>💾 จัดการฐานข้อมูล (Backup / Restore)</h3>
+        </div>
+        <div class="backup-controls">
+            <button class="btn-action btn-export" onclick="exportData()">⬇️ Export JSON (สำรองข้อมูล)</button>
+            
+            <button class="btn-action btn-import" onclick="document.getElementById('importFile').click()">⬆️ Import JSON (กู้คืนข้อมูล)</button>
+            <input type="file" id="importFile" class="file-input" accept=".json" onchange="importData(event)">
+        </div>
+    </div>
+
+    <div class="section-box">
+        <div class="section-header"><h3>👥 รายชื่อผู้ใช้งาน</h3></div>
+        <div id="user-list" class="grid-list"></div>
+    </div>
+
+    <div class="section-box">
+        <div class="section-header"><h3>🛒 ตะกร้าสินค้าค้างอยู่</h3></div>
+        <div id="cart-list" class="grid-list"></div>
+    </div>
+
+    <div class="section-box">
+        <div class="section-header"><h3>📦 รายการคำสั่งซื้อ</h3></div>
+        <div id="order-list" class="grid-list"></div>
+    </div>
+
+    <div class="section-box">
+    <div class="section-header">
+        <h3>📝 สัญญาผ่อนชำระ</h3>
+    </div>
+    <div id="installment-list" class="grid-list"></div>
+</div>
+<div class="section-box">
+  <h3>⏳ รอตรวจสอบสลิป</h3>
+  <div id="pending-list" class="grid-list"></div>
+</div>
+
+<div class="section-box">
+  <h3>📜 ประวัติผ่อน (จ่ายแล้ว)</h3>
+  <div id="history-list" class="grid-list"></div>
+  
+</div>
+
+
+</main>
+
+<script src="admin.js"></script>
+
+</body>
+</html>

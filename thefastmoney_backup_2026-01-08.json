@@ -1,0 +1,7 @@
+{
+  "users": "[{\"username\":\"kawara381\",\"password\":\"1234\",\"email\":\"karawat44@gmail.com\",\"phone\":\"0808361770\",\"idcard\":\"1309902996511\",\"address\":\"11123\",\"firstName\":\"Karawat\",\"lastName\":\"Yodmuangcharoen\"}]",
+  "orders": "[{\"username\":\"kawara381\",\"items\":[{\"name\":\"สินเชื่อ 199\",\"price\":299,\"qty\":1}],\"date\":\"8/1/2569 13:14:30\"}]",
+  "installments": "[{\"id\":\"INS-1767861317838\",\"username\":\"kawara381\",\"total\":1,\"months\":1,\"perMonth\":1,\"paid\":0,\"remaining\":1,\"status\":\"active\",\"payments\":[]}]",
+  "currentUser": "{\"username\":\"admin\",\"role\":\"admin\"}",
+  "cart_admin": "[]"
+}
